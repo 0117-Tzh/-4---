@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生命之河——南淝河</title>
+  <!-- 引入外部资源（修复CDN链接，确保正常加载） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1A936F', // 河流绿
+            secondary: '#2C7DA0', // 河水蓝
+            accent: '#D9AE5F', // 点缀金
+            river: {
+              light: '#A8DADC',
+              DEFAULT: '#4ECDC4',
+              dark: '#11515C'
+            },
+            earth: {
+              light: '#F2E9DC',
+              DEFAULT: '#BB9457',
+              dark: '#8C6E42'
+            }
+          },
+          fontFamily: {
+            sans: ['Noto Sans SC', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif']
+          },
+          backgroundImage: {
+            'river-pattern': "url('https://picsum.photos/id/135/1200/800')",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .water-flow {
+        animation: flow 15s linear infinite;
+      }
+      .timeline-dot::before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: theme('colors.primary');
+        left: -10px;
+        top: 5px;
+        z-index: 10;
+      }
+      .timeline-line::before {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 100%;
+        background-color: theme('colors.river.light');
+        left: 0;
+        top: 0;
+      }
+    }
+    
+    @keyframes flow {
+      0% {
+        background-position: 0% 0%;
+      }
+      100% {
+        background-position: 100% 0%;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800">
+  <!-- 顶部导航 -->
+  <header class="bg-primary/95 text-white shadow-md sticky top-0 z-50 backdrop-blur-sm">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-tint text-xl"></i>
+        <h1 class="text-xl md:text-2xl font-bold">生命之河——南淝河</h1>
+      </div>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="#overview" class="hover:text-river-light transition-colors">河流概况</a>
+        <a href="#history" class="hover:text-river-light transition-colors">历史变迁</a>
+        <a href="#culture" class="hover:text-river-light transition-colors">文化底蕴</a>
+        <a href="#protection" class="hover:text-river-light transition-colors">保护治理</a>
+        <a href="#gallery" class="hover:text-river-light transition-colors">影像资料</a>
+      </nav>
+      <!-- 移动端菜单按钮 -->
+      <button id="mobileMenuBtn" class="md:hidden text-white text-xl focus:outline-none">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    <!-- 移动端导航菜单（初始隐藏） -->
+    <div id="mobileMenu" class="md:hidden hidden bg-primary/95 backdrop-blur-sm">
+      <nav class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+        <a href="#overview" class="py-2 hover:text-river-light transition-colors">河流概况</a>
+        <a href="#history" class="py-2 hover:text-river-light transition-colors">历史变迁</a>
+        <a href="#culture" class="py-2 hover:text-river-light transition-colors">文化底蕴</a>
+        <a href="#protection" class="py-2 hover:text-river-light transition-colors">保护治理</a>
+        <a href="#gallery" class="py-2 hover:text-river-light transition-colors">影像资料</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="relative h-[70vh] overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://picsum.photos/id/135/1920/1080'); filter: brightness(0.7);"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+    
+    <!-- 河流流动效果（优化背景图显示） -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-river/30 opacity-70 water-flow" 
+         style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0tMTIuNSwwIEwyNTAsMzAgTDUxMi41LDAgTDI1MCwtMzAgWiIgZmlsbD0iIzRFQ0RDNCIgc3Ryb2tlPSIjMUExMzZGIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='); background-size: 200% 100%;"></div>
+    
+    <div class="relative h-full container mx-auto px-4 flex flex-col justify-center items-start text-white">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-shadow max-w-3xl">生命之河——南淝河</h1>
+      <p class="text-xl md:text-2xl mb-8 text-shadow max-w-2xl">流淌千年的城市血脉，见证合肥的历史变迁</p>
+      <a href="#overview" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg transition-all transform hover:-translate-y-1 flex items-center">
+        探索南淝河 <i class="fa fa-arrow-down ml-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 河流概况 -->
+  <section id="overview" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">河流概况</h2>
+        <div class="w-20 h-1 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <!-- 替换本地图片为在线图片 -->
+        <div>
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250930190638.jpg" alt="南淝河风光" class="rounded-lg shadow-lg w-full h-auto object-cover transform transition-transform hover:scale-105 duration-500">
+        </div>
+        <div class="space-y-4">
+          <p class="text-lg leading-relaxed">南淝河，古称施水，是淮河右岸的一级支流，发源于合肥市肥西县高刘镇（今属蜀山区），全长70余公里，流域面积1640平方公里。</p>
+          <p class="text-lg leading-relaxed">它是合肥的"母亲河"，自西北向东南穿城而过，串联起合肥的历史、现在与未来。合肥这座城市因水而生，因水而兴，南淝河孕育了合肥的文明，见证了这座城市的千年变迁。</p>
+          
+          <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-river/10 p-4 rounded-lg">
+              <h4 class="font-bold text-primary mb-2 flex items-center"><i class="fa fa-arrows-h mr-2"></i> 河流长度</h4>
+              <p class="text-xl">70.8 公里</p>
+            </div>
+            <div class="bg-river/10 p-4 rounded-lg">
+              <h4 class="font-bold text-primary mb-2 flex items-center"><i class="fa fa-map mr-2"></i> 流域面积</h4>
+              <p class="text-xl">1640 平方公里</p>
+            </div>
+            <div class="bg-river/10 p-4 rounded-lg">
+              <h4 class="font-bold text-primary mb-2 flex items-center"><i class="fa fa-tint mr-2"></i> 平均流量</h4>
+              <p class="text-xl">15.6 m³/s</p>
+            </div>
+            <div class="bg-river/10 p-4 rounded-lg">
+              <h4 class="font-bold text-primary mb-2 flex items-center"><i class="fa fa-compass mr-2"></i> 流向</h4>
+              <p class="text-xl">西北至东南</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 历史变迁时间轴 -->
+  <section id="history" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">历史变迁</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">南淝河的历史几乎与合肥城市的发展史同步，见证了无数历史事件的发生</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="relative max-w-4xl mx-auto">
+        <!-- 时间轴中心线 -->
+        <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-river-light transform md:translate-x-px"></div>
+        
+        <!-- 时间点1：先秦时期 -->
+        <div class="relative mb-12 timeline-line">
+          <div class="flex flex-col md:flex-row items-start">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+              <h3 class="text-2xl font-bold text-primary mb-2">先秦时期</h3>
+              <p class="text-gray-600 leading-relaxed">南淝河流域开始有人类活动，距今约4000-5000年前的新石器时代晚期，就有先民在河畔定居，形成了原始聚落，开启了合肥地区的文明史。</p>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-1 md:order-2 relative timeline-dot">
+              <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 duration-300">
+                <img src="file:///C:/Users/Administrator/Desktop/bvhiu7qi.png" alt="先秦时期遗迹" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 时间点2：汉代 -->
+        <div class="relative mb-12 timeline-line">
+          <div class="flex flex-col md:flex-row items-start">
+            <div class="md:w-1/2 md:pr-12 order-2 relative timeline-dot">
+              <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 duration-300">
+                <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251001235329.png" alt="合肥古城" class="w-full h-48 object-cover">
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-1 mt-4 md:mt-0">
+              <h3 class="text-2xl font-bold text-primary mb-2">汉代</h3>
+              <p class="text-gray-600 leading-relaxed">随着生产力发展，南淝河沿岸逐渐形成较大规模的城镇。汉武帝时期，合肥成为江淮地区重要的交通枢纽和军事重镇，依托南淝河的水运优势，成为"淮右襟喉，江南唇齿"。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 时间点3：唐宋时期 -->
+        <div class="relative mb-12 timeline-line">
+          <div class="flex flex-col md:flex-row items-start">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+              <h3 class="text-2xl font-bold text-primary mb-2">唐宋时期</h3>
+              <p class="text-gray-600 leading-relaxed">南淝河航运进入鼎盛时期，合肥成为江淮地区重要的商业都会。河岸边商铺林立，货运繁忙，形成了"百货骈集，千樯鳞次"的繁荣景象。包拯等历史名人曾在此活动。</p>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-1 md:order-2 relative timeline-dot">
+              <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 duration-300">
+                <img src="file:///C:/Users/Administrator/Desktop/sdd.png" alt="古代航运" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 时间点4：近现代 -->
+        <div class="relative mb-12 timeline-line">
+          <div class="flex flex-col md:flex-row items-start">
+            <div class="md:w-1/2 md:pr-12 order-2 relative timeline-dot">
+              <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 duration-300">
+                <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002000123.jpg" alt="近代南淝河" class="w-full h-48 object-cover">
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-1 mt-4 md:mt-0">
+              <h3 class="text-2xl font-bold text-primary mb-2">近现代</h3>
+              <p class="text-gray-600 leading-relaxed">随着铁路、公路等现代交通方式的兴起，南淝河的航运地位逐渐下降。20世纪后半叶，工业化进程加快，南淝河遭受严重污染，水质恶化，生态系统受损。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 时间点5：当代 -->
+        <div class="relative timeline-line">
+          <div class="flex flex-col md:flex-row items-start">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+              <h3 class="text-2xl font-bold text-primary mb-2">当代</h3>
+              <p class="text-gray-600 leading-relaxed">进入21世纪，合肥市启动了大规模的南淝河综合治理工程，通过污染治理、生态修复、景观打造等措施，使南淝河逐步恢复生机，成为城市重要的生态廊道和景观轴线。</p>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-1 md:order-2 relative timeline-dot">
+              <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 duration-300">
+                <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002000237.jpg" alt="现代南淝河" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文化底蕴 -->
+  <section id="culture" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">文化底蕴</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">南淝河不仅滋养了合肥的土地，更孕育了丰富的地域文化</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 文化点1：码头文化 -->
+        <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+          <div class="h-48 overflow-hidden">
+            <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084852.jpg" alt="码头文化" class="w-full h-full object-cover transform transition-transform hover:scale-110 duration-700">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-primary mb-3">码头文化</h3>
+            <p class="text-gray-600">南淝河沿岸的码头是合肥商业文化的发源地，众多老字号商铺沿河岸分布，形成了独特的市井文化。"三河米饺"、"李鸿章大杂烩"等地方美食都与码头文化有着深厚渊源。</p>
+          </div>
+        </div>
+        
+        <!-- 文化点2：民俗活动 -->
+        <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+          <div class="h-48 overflow-hidden">
+            <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084844.jpg" alt="民俗活动" class="w-full h-full object-cover transform transition-transform hover:scale-110 duration-700">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-primary mb-3">民俗活动</h3>
+            <p class="text-gray-600">南淝河沿岸保留了许多传统民俗，如端午龙舟赛、清明踏青等。其中，"放水灯"习俗已有数百年历史，寄托了人们对美好生活的向往和对先人的缅怀。</p>
+          </div>
+        </div>
+        
+        <!-- 文化点3：历史名人 -->
+        <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+          <div class="h-48 overflow-hidden">
+            <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084836.jpg" alt="历史名人" class="w-full h-full object-cover transform transition-transform hover:scale-110 duration-700">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-primary mb-3">历史名人</h3>
+            <p class="text-gray-600">南淝河孕育了众多历史名人，如北宋名臣包拯、晚清重臣李鸿章等都曾在河畔生活或活动。他们的故事和精神融入了南淝河的文化基因，成为合肥宝贵的精神财富。</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 南淝河诗词 -->
+      <div class="mt-16 bg-river/5 rounded-xl p-8 border border-river/20">
+        <h3 class="text-2xl font-bold text-center mb-6 text-primary">南淝河诗词选</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white p-6 rounded-lg shadow-sm">
+            <p class="text-lg italic text-gray-700 mb-4">"淝水东流绕合肥，舟车日夜往来稀。</p>
+            <p class="text-lg italic text-gray-700 mb-4">孤城独上看秋色，落日满川红叶飞。"</p>
+            <p class="text-right text-gray-500">——《过合肥》· 明代 吴廷翰</p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-sm">
+            <p class="text-lg italic text-gray-700 mb-4">"淮水东边旧时月，夜深还过淝水头。</p>
+            <p class="text-lg italic text-gray-700 mb-4">千年城郭依然在，多少兴亡逐浪流。"</p>
+            <p class="text-right text-gray-500">——《淝水怀古》· 清代 王士祯</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 保护与治理 -->
+  <section id="protection" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">保护与治理</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">南淝河的生态修复是合肥可持续发展的重要组成部分</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
+        <div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">治理历程</h3>
+          <div class="space-y-6">
+            <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-primary">
+              <h4 class="font-bold text-lg mb-2">污染治理阶段（2000-2010）</h4>
+              <p class="text-gray-600">重点整治工业废水和生活污水直排问题，建设污水处理厂，关停沿岸污染企业，初步遏制了水质恶化趋势。</p>
+            </div>
+            <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-secondary">
+              <h4 class="font-bold text-lg mb-2">生态修复阶段（2010-2020）</h4>
+              <p class="text-gray-600">实施河道清淤、生态护岸建设、水生植被恢复等工程，构建河流生态系统，提升水体自净能力。</p>
+            </div>
+            <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-accent">
+              <h4 class="font-bold text-lg mb-2">景观提升阶段（2020至今）</h4>
+              <p class="text-gray-600">打造滨水绿道、湿地公园等，将南淝河沿岸建设成为集生态保护、休闲游憩、文化展示于一体的城市公共空间。</p>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h4 class="text-xl font-bold text-center mb-6 text-primary">南淝河水质改善趋势</h4>
+            <div class="h-80">
+              <canvas id="waterQualityChart"></canvas>
+            </div>
+            <p class="text-sm text-gray-500 text-center mt-4">数据来源：合肥市环保局年度报告（2013-2023）</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 未来规划 -->
+      <div class="bg-primary/10 rounded-xl p-8">
+        <h3 class="text-2xl font-bold text-center mb-8 text-primary">未来规划</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-lg shadow-sm text-center transform transition-transform hover:-translate-y-2 duration-300">
+            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-leaf text-2xl text-primary"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2">生态廊道建设</h4>
+            <p class="text-gray-600">构建连续完整的河流生态廊道，连接沿岸湿地、公园，形成贯通的生物迁徙通道。</p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg shadow-sm text-center transform transition-transform hover:-translate-y-2 duration-300">
+            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-ship text-2xl text-primary"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2">航运功能恢复</h4>
+            <p class="text-gray-600">在生态保护的前提下，适度恢复南淝河的旅游航运功能，打造水上观光线路。</p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg shadow-sm text-center transform transition-transform hover:-translate-y-2 duration-300">
+            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-university text-2xl text-primary"></i>
+            </div>
+            <h4 class="font-bold text-lg mb-2">文化地标打造</h4>
+            <p class="text-gray-600">建设南淝河博物馆、文化长廊等设施，系统展示河流历史文化，提升城市文化品位。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影像资料 -->
+  <section id="gallery" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">影像资料</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto">镜头下的南淝河，记录河流的变迁与美丽</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084825.jpg" alt="南淝河晨曦" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">南淝河晨曦</h4>
+            <p class="text-sm text-gray-300">清晨的阳光洒在河面上，波光粼粼</p>
+          </div>
+        </div>
+        
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084819.jpg" alt="南淝河桥梁" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">跨河大桥</h4>
+            <p class="text-sm text-gray-300">现代桥梁与古老河流交相辉映</p>
+          </div>
+        </div>
+        
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084814.jpg" alt="南淝河湿地" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">河畔湿地</h4>
+            <p class="text-sm text-gray-300">生态修复后的湿地成为鸟类栖息地</p>
+          </div>
+        </div>
+        
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084807.jpg" alt="南淝河夜景" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">南淝河夜景</h4>
+            <p class="text-sm text-gray-300">夜晚的南淝河灯火辉煌</p>
+          </div>
+        </div>
+        
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084749.jpg" alt="南淝河游船" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">河上泛舟</h4>
+            <p class="text-sm text-gray-300">市民在南淝河上休闲游览</p>
+          </div>
+        </div>
+        
+        <div class="overflow-hidden rounded-lg shadow-md group cursor-pointer">
+          <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251002084736.jpg" alt="南淝河古桥" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="p-3 bg-gray-900/80 text-white">
+            <h4 class="font-medium">古桥遗迹</h4>
+            <p class="text-sm text-gray-300">见证历史变迁的古老桥梁</p>
+          </div>
+        </div>
+      </div>
+      
+      
+        <button class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg transition-all flex items-center mx-auto">
+          
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结论与参考文献 -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="bg-white p-8 rounded-xl shadow-md">
+        <h2 class="text-2xl font-bold mb-6 text-primary">结论与思考</h2>
+        <p class="text-gray-700 leading-relaxed mb-4">南淝河作为合肥的"母亲河"，不仅是一条自然河流，更是城市历史文化的载体和生态系统的重要组成部分。它见证了合肥从古代城镇发展为现代化大都市的全过程，承载着城市的集体记忆和文化认同。</p>
+        <p class="text-gray-700 leading-relaxed mb-6">保护南淝河，不仅是保护一条河流的生态环境，更是保护城市的历史文脉和精神家园。通过对南淝河的综合治理和合理利用，我们看到了人与自然和谐共生的可能，也为城市河流的保护与发展提供了有益借鉴。</p>
+        
+        <h3 class="text-xl font-bold mb-4 text-primary">参考文献</h3>
+        <ul class="space-y-2 text-gray-600 list-decimal pl-5">
+          <li>《合肥市志》，合肥市地方志编纂委员会，2005年</li>
+          <li>《南淝河志》，合肥市水务局编，2010年</li>
+          <li>《合肥城市发展史》，安徽人民出版社，2012年</li>
+          <li>《南淝河流域生态保护与修复研究》，合肥工业大学出版社，2018年</li>
+          <li>合肥市环保局《南淝河综合治理规划（2021-2030）》</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-river-dark text-white py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0 text-center md:text-left">
+          <h3 class="text-xl font-bold mb-2 flex items-center justify-center md:justify-start">
+            <i class="fa fa-tint mr-2"></i> 生命之河——南淝河
+          </h3>
+          <p class="text-gray-300"></p>
+        </div>
+        
+        <div class="flex flex-col items-center md:items-end">
+          <p class="text-gray-300 mb-2">指导教师：陆昊廷</p>
+          <p class="text-gray-300">学生：陶紫涵，班级：七（11）班</p>
+          <p class="text-gray-400 text-sm mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮（初始隐藏） -->
+  <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all transform hover:scale-110 opacity-0 invisible z-50">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript 功能实现 -->
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. 移动端菜单切换
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        // 切换菜单图标
+        const icon = mobileMenuBtn.querySelector('i');
+        if (icon.classList.contains('fa-bars')) {
+          icon.classList.replace('fa-bars', 'fa-times');
+        } else {
+          icon.classList.replace('fa-times', 'fa-bars');
+        }
+      });
+      // 点击移动端菜单链接后自动关闭菜单
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+        });
+      });
+
+      // 2. 水质改善图表（修复Chart.js初始化）
+      const ctx = document.getElementById('waterQualityChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2013', '2015', '2017', '2019', '2021', '2023'],
+          datasets: [{
+            label: '水质类别（数值越小越好）',
+            data: [5.8, 5.5, 5.0, 4.2, 3.5, 3.0],
+            borderColor: '#1A936F',
+            backgroundColor: 'rgba(26, 147, 111, 0.1)',
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#1A936F',
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: false,
+              min: 0,
+              max: 6,
+              ticks: {
+                stepSize: 1,
+                callback: function(value) {
+                  const labels = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', '劣Ⅴ'];
+                  return labels[value] || value;
+                }
+              },
+              title: {
+                display: true,
+                text: '水质类别'
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `水质类别: ${['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', '劣Ⅴ'][context.raw]}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // 3. 返回顶部按钮功能
+      const backToTopBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        // 滚动超过300px时显示按钮
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.remove('opacity-0', 'invisible');
+          backToTopBtn.classList.add('opacity-100', 'visible');
+        } else {
+          backToTopBtn.classList.remove('opacity-100', 'visible');
+          backToTopBtn.classList.add('opacity-0', 'invisible');
+        }
+      });
+      backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // 4. 平滑滚动（所有锚点链接）
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80, // 偏移量（避开导航栏）
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
